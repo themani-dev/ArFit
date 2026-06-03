@@ -1,0 +1,496 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02ABE4174F789BE3D80D8BD0 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F4BA2940DF6AC270745355 /* MainTabView.swift */; };
+		0B449D35B60880A92F6C37C2 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8B14BEF92275B375B04022 /* Colors.swift */; };
+		23306F8791B3C2210F8D766F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB75F6B4DE090A55ECEEB4A /* ContentView.swift */; };
+		2B4BE5AD3AE7988A1AB3144C /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148DF859A24DCE56DCF7AF6D /* Components.swift */; };
+		3450869164104F12D6BA3B9D /* ArFitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D21FEC7EB2E9DB430C6A242 /* ArFitApp.swift */; };
+		3DAF66BCBF624967EA6D089A /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7549F69BCEC37A42FF92A9C /* ActivityView.swift */; };
+		567187556B102AF83672FD0D /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4364901EB470C1465D3DA9 /* Typography.swift */; };
+		571BEAE0F726B79F5370D413 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CADC761F23D4B939FA979CEB /* SplashView.swift */; };
+		5A2137759FF19FE3E9005A8C /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AEAF5F5E81E43AF82E598A /* AuthView.swift */; };
+		7F93CBDC9CDBF6AEC155561E /* NutritionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDD502946026AEE2D2D82007 /* NutritionView.swift */; };
+		84B1A637887F64345C52FA3D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CBF1A1437F7948552E7D5644 /* Assets.xcassets */; };
+		BA6CDAB431CC4EAA135A5BFE /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4835E678A9E332382A461C1D /* DashboardView.swift */; };
+		CDAF3AD9F911B7D9286F7E68 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05FD4B1DAFFC8D21F2B98B5 /* Models.swift */; };
+		D38A0AC2548DD6F46D960C81 /* GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02CAAF6966A05A62BC343C10 /* GoalsView.swift */; };
+		DA5F3B8A0A317018C776F264 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F91B4691D6A816F6BD55543 /* MockData.swift */; };
+		DEBF0B48CAC1A4AA5C76EE9E /* WorkoutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00467CE0AAB36617B2744A18 /* WorkoutsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00467CE0AAB36617B2744A18 /* WorkoutsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutsView.swift; sourceTree = "<group>"; };
+		02CAAF6966A05A62BC343C10 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
+		148DF859A24DCE56DCF7AF6D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		2D21FEC7EB2E9DB430C6A242 /* ArFitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArFitApp.swift; sourceTree = "<group>"; };
+		3F91B4691D6A816F6BD55543 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		4835E678A9E332382A461C1D /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		4F4364901EB470C1465D3DA9 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		8BB75F6B4DE090A55ECEEB4A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		90AEAF5F5E81E43AF82E598A /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		99F4BA2940DF6AC270745355 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		A52D432D6E7EACDBA3FB75C1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A7549F69BCEC37A42FF92A9C /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
+		BB8B14BEF92275B375B04022 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		C05FD4B1DAFFC8D21F2B98B5 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		CADC761F23D4B939FA979CEB /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		CBF1A1437F7948552E7D5644 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D34F0B5481422EBD2E51746C /* ArFit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ArFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EDD502946026AEE2D2D82007 /* NutritionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4137AD2C2FD0BAF500BBB118 /* Profile */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Profile;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXGroup section */
+		0D6498D6E5A9231AEF9A71BD /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				99F4BA2940DF6AC270745355 /* MainTabView.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		0FE0120359E351698B4A51EB /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				4137AD2C2FD0BAF500BBB118 /* Profile */,
+				545373DBD8623E03C792F729 /* Activity */,
+				1DB9725EDA8B5BA4895C10AF /* Auth */,
+				97FB93E474775838C369054A /* Dashboard */,
+				6D5D17ACE2668AA31D314821 /* Goals */,
+				0D6498D6E5A9231AEF9A71BD /* Main */,
+				23AC7F91C0F206A37FA53032 /* Nutrition */,
+				7F860766F002A4BCD9FB264E /* Splash */,
+				582D17CE6C6ABE29EEA23DF6 /* Workouts */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		16B5278E1D27AE05A0FFFEC4 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				BB8B14BEF92275B375B04022 /* Colors.swift */,
+				148DF859A24DCE56DCF7AF6D /* Components.swift */,
+				4F4364901EB470C1465D3DA9 /* Typography.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		1DB9725EDA8B5BA4895C10AF /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				90AEAF5F5E81E43AF82E598A /* AuthView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		23AC7F91C0F206A37FA53032 /* Nutrition */ = {
+			isa = PBXGroup;
+			children = (
+				EDD502946026AEE2D2D82007 /* NutritionView.swift */,
+			);
+			path = Nutrition;
+			sourceTree = "<group>";
+		};
+		23C1B8E92A334C58DB88D1C0 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				16B5278E1D27AE05A0FFFEC4 /* DesignSystem */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		545373DBD8623E03C792F729 /* Activity */ = {
+			isa = PBXGroup;
+			children = (
+				A7549F69BCEC37A42FF92A9C /* ActivityView.swift */,
+			);
+			path = Activity;
+			sourceTree = "<group>";
+		};
+		582D17CE6C6ABE29EEA23DF6 /* Workouts */ = {
+			isa = PBXGroup;
+			children = (
+				00467CE0AAB36617B2744A18 /* WorkoutsView.swift */,
+			);
+			path = Workouts;
+			sourceTree = "<group>";
+		};
+		6D5D17ACE2668AA31D314821 /* Goals */ = {
+			isa = PBXGroup;
+			children = (
+				02CAAF6966A05A62BC343C10 /* GoalsView.swift */,
+			);
+			path = Goals;
+			sourceTree = "<group>";
+		};
+		7F860766F002A4BCD9FB264E /* Splash */ = {
+			isa = PBXGroup;
+			children = (
+				CADC761F23D4B939FA979CEB /* SplashView.swift */,
+			);
+			path = Splash;
+			sourceTree = "<group>";
+		};
+		85A078C37E8CB526D9258284 /* ArFit */ = {
+			isa = PBXGroup;
+			children = (
+				CBF1A1437F7948552E7D5644 /* Assets.xcassets */,
+				A52D432D6E7EACDBA3FB75C1 /* Info.plist */,
+				C0E10E189C92979220BF035E /* App */,
+				23C1B8E92A334C58DB88D1C0 /* Core */,
+				0FE0120359E351698B4A51EB /* Features */,
+				D8DD7D5A3BC5EFB1BCB29EB7 /* MockData */,
+				D0D5E397816F98E4EAA6D8FB /* Models */,
+			);
+			path = ArFit;
+			sourceTree = "<group>";
+		};
+		97FB93E474775838C369054A /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				4835E678A9E332382A461C1D /* DashboardView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		9F90B421CFCD2E210B933802 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D34F0B5481422EBD2E51746C /* ArFit.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C0E10E189C92979220BF035E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2D21FEC7EB2E9DB430C6A242 /* ArFitApp.swift */,
+				8BB75F6B4DE090A55ECEEB4A /* ContentView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D0D5E397816F98E4EAA6D8FB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C05FD4B1DAFFC8D21F2B98B5 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D8DD7D5A3BC5EFB1BCB29EB7 /* MockData */ = {
+			isa = PBXGroup;
+			children = (
+				3F91B4691D6A816F6BD55543 /* MockData.swift */,
+			);
+			path = MockData;
+			sourceTree = "<group>";
+		};
+		FB647CCA38DCD09F75576EE9 = {
+			isa = PBXGroup;
+			children = (
+				85A078C37E8CB526D9258284 /* ArFit */,
+				9F90B421CFCD2E210B933802 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C0F7FD99BCDAD44CA962188D /* ArFit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F899C3DA39B2555D19681E07 /* Build configuration list for PBXNativeTarget "ArFit" */;
+			buildPhases = (
+				A0F2BBBEA1AA47A2B60F0C6D /* Sources */,
+				66217CD1528B52FDB50AF82B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4137AD2C2FD0BAF500BBB118 /* Profile */,
+			);
+			name = ArFit;
+			packageProductDependencies = (
+			);
+			productName = ArFit;
+			productReference = D34F0B5481422EBD2E51746C /* ArFit.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C15D34991E0FB455311E4DF5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					C0F7FD99BCDAD44CA962188D = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = F49730929D79AFBEE9A908E4 /* Build configuration list for PBXProject "ArFit" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FB647CCA38DCD09F75576EE9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9F90B421CFCD2E210B933802 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C0F7FD99BCDAD44CA962188D /* ArFit */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		66217CD1528B52FDB50AF82B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84B1A637887F64345C52FA3D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0F2BBBEA1AA47A2B60F0C6D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DAF66BCBF624967EA6D089A /* ActivityView.swift in Sources */,
+				3450869164104F12D6BA3B9D /* ArFitApp.swift in Sources */,
+				5A2137759FF19FE3E9005A8C /* AuthView.swift in Sources */,
+				0B449D35B60880A92F6C37C2 /* Colors.swift in Sources */,
+				2B4BE5AD3AE7988A1AB3144C /* Components.swift in Sources */,
+				23306F8791B3C2210F8D766F /* ContentView.swift in Sources */,
+				BA6CDAB431CC4EAA135A5BFE /* DashboardView.swift in Sources */,
+				D38A0AC2548DD6F46D960C81 /* GoalsView.swift in Sources */,
+				02ABE4174F789BE3D80D8BD0 /* MainTabView.swift in Sources */,
+				DA5F3B8A0A317018C776F264 /* MockData.swift in Sources */,
+				CDAF3AD9F911B7D9286F7E68 /* Models.swift in Sources */,
+				7F93CBDC9CDBF6AEC155561E /* NutritionView.swift in Sources */,
+				571BEAE0F726B79F5370D413 /* SplashView.swift in Sources */,
+				567187556B102AF83672FD0D /* Typography.swift in Sources */,
+				DEBF0B48CAC1A4AA5C76EE9E /* WorkoutsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		34BAA926BB059373B5F17192 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6F5E423E2F2FE80F0A2CBD70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C6FA98F630C20B8CF0275ABB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = ArFit/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.manidev.arfit;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E5953A870D84E32C8D24F07B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = ArFit/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.manidev.arfit;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F49730929D79AFBEE9A908E4 /* Build configuration list for PBXProject "ArFit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F5E423E2F2FE80F0A2CBD70 /* Debug */,
+				34BAA926BB059373B5F17192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F899C3DA39B2555D19681E07 /* Build configuration list for PBXNativeTarget "ArFit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6FA98F630C20B8CF0275ABB /* Debug */,
+				E5953A870D84E32C8D24F07B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C15D34991E0FB455311E4DF5 /* Project object */;
+}
