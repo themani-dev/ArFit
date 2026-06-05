@@ -38,6 +38,7 @@ struct GoalsView: View {
             .padding(.horizontal, 16)
         }
         .background(.clear)
+        .sheet(isPresented: $showAdd) { AddGoalSheet(isPresented: $showAdd) }
     }
 }
 
@@ -239,6 +240,99 @@ private struct PerfRow: View {
                 Text("\(Int(percent * 100))%").font(.arLabel()).fontWeight(.semibold).foregroundColor(accent)
             }
             ArProgressBar(progress: percent, accent: accent, height: 6)
+        }
+    }
+}
+
+// MARK: - Add Goal Sheet
+
+private struct AddGoalSheet: View {
+    @Binding var isPresented: Bool
+    @State private var title      = ""
+    @State private var category   = "Weight Loss"
+    @State private var target     = ""
+    @State private var unit       = ""
+    @State private var deadline   = Date().addingTimeInterval(60 * 60 * 24 * 60)
+
+    private let categories = ["Weight Loss", "Strength", "Performance", "Habit", "Nutrition", "Cardio"]
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                LinearGradient.arBg.ignoresSafeArea()
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 16) {
+                        LogField(label: "GOAL TITLE", placeholder: "e.g. Run 5K under 25 min", text: $title)
+
+                        // Category picker
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("CATEGORY").font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
+                            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                                ForEach(categories, id: \.self) { cat in
+                                    let on = category == cat
+                                    Button { category = cat } label: {
+                                        Text(cat)
+                                            .font(.arMicro()).fontWeight(.medium)
+                                            .foregroundColor(on ? .white : .arTextSub)
+                                            .lineLimit(1).minimumScaleFactor(0.8)
+                                            .frame(maxWidth: .infinity)
+                                            .padding(.vertical, 9)
+                                            .background(on ? Color.arPrimary : Color.white.opacity(0.05))
+                                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                                            .overlay(RoundedRectangle(cornerRadius: 8)
+                                                .stroke(on ? Color.arPrimary : Color.white.opacity(0.08), lineWidth: 1))
+                                    }
+                                    .buttonStyle(.plain)
+                                    .animation(.easeInOut(duration: 0.15), value: on)
+                                }
+                            }
+                        }
+
+                        HStack(spacing: 12) {
+                            LogField(label: "TARGET VALUE", placeholder: "10", text: $target, keyboard: .decimalPad)
+                            LogField(label: "UNIT", placeholder: "lbs / min / days", text: $unit)
+                        }
+
+                        // Deadline picker
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("DEADLINE").font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
+                            DatePicker("", selection: $deadline, in: Date()..., displayedComponents: .date)
+                                .datePickerStyle(.compact)
+                                .colorScheme(.dark)
+                                .tint(Color.arPrimary)
+                                .padding(.horizontal, 14).padding(.vertical, 10)
+                                .background(Color.white.opacity(0.04))
+                                .clipShape(RoundedRectangle(cornerRadius: 11))
+                                .overlay(RoundedRectangle(cornerRadius: 11)
+                                    .stroke(Color.white.opacity(0.08), lineWidth: 1))
+                        }
+
+                        Button {
+                            isPresented = false
+                        } label: {
+                            Text("Create Goal")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity).padding(.vertical, 15)
+                                .background(Color.arWarning)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(title.isEmpty || target.isEmpty)
+                        .opacity(title.isEmpty || target.isEmpty ? 0.4 : 1)
+                    }
+                    .padding(20)
+                }
+            }
+            .navigationTitle("New Goal")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Color(hex: "161616"), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { isPresented = false }.foregroundColor(.arTextSub)
+                }
+            }
         }
     }
 }

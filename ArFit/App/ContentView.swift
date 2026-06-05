@@ -5,7 +5,7 @@ enum AppScreen {
 }
 
 struct ContentView: View {
-    @State private var screen: AppScreen = .splash
+    @State private var screen: AppScreen = .main
 
     var body: some View {
         ZStack {

@@ -1,10 +1,11 @@
 import SwiftUI
 
 struct NutritionView: View {
-    @State private var showAdd = false
-
-    private let carbsConsumed  = 185;  private let carbsGoal  = 220
-    private let fatsConsumed   = 58;   private let fatsGoal   = 65
+    @State private var showAdd    = false
+    @State private var waterMl    = 750
+    private let waterGoalMl       = 2500
+    private let carbsConsumed     = 185;  private let carbsGoal  = 220
+    private let fatsConsumed      = 58;   private let fatsGoal   = 65
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -27,6 +28,9 @@ struct NutritionView: View {
                 // AI Insights
                 AiNutritionCard()
 
+                // Water tracker
+                WaterTrackerCard(waterMl: $waterMl, goalMl: waterGoalMl)
+
                 // Meals
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Today's Meals")
@@ -46,6 +50,7 @@ struct NutritionView: View {
             .padding(.horizontal, 16)
         }
         .background(.clear)
+        .sheet(isPresented: $showAdd) { LogMealSheet(isPresented: $showAdd) }
     }
 }
 
@@ -220,8 +225,10 @@ private struct MealCard: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .overlay(
             RoundedRectangle(cornerRadius: 16)
-                .stroke(meal.isPlanned ? Color.white.opacity(0.12) : Color.white.opacity(0.07), lineWidth: meal.isPlanned ? 1 : 1)
-                .strokeBorder(style: meal.isPlanned ? StrokeStyle(lineWidth: 1, dash: [4, 4]) : StrokeStyle(lineWidth: 1))
+                .strokeBorder(
+                    meal.isPlanned ? Color.white.opacity(0.18) : Color.white.opacity(0.07),
+                    style: meal.isPlanned ? StrokeStyle(lineWidth: 1, dash: [5, 4]) : StrokeStyle(lineWidth: 1)
+                )
         )
         .shadow(color: Color.black.opacity(0.4), radius: 8, y: 4)
     }
@@ -276,6 +283,154 @@ private struct AvgStat: View {
             Text(label).font(.arLabel()).foregroundColor(.arTextSub)
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Water Tracker
+
+private struct WaterTrackerCard: View {
+    @Binding var waterMl: Int
+    let goalMl: Int
+    var progress: Double { min(Double(waterMl) / Double(goalMl), 1.0) }
+    var remaining: Int { max(goalMl - waterMl, 0) }
+
+    var body: some View {
+        AccentCardView(accent: .arPrimary) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    HStack(spacing: 6) {
+                        Image(systemName: "drop.fill").foregroundColor(.arPrimary)
+                        Text("Water").font(.arSubhead()).foregroundColor(.arText)
+                    }
+                    Spacer()
+                    Text("\(remaining > 0 ? "\(remaining)ml to go" : "Goal reached! 🎉")")
+                        .font(.arMicro()).foregroundColor(.arTextSub)
+                }
+
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text("\(waterMl)")
+                        .font(.arNumMed()).foregroundColor(.arText)
+                    Text("/ \(goalMl) ml")
+                        .font(.arCaption()).foregroundColor(.arTextSub)
+                }
+
+                ArProgressBar(progress: progress, accent: .arPrimary, height: 6)
+
+                // Quick-add buttons
+                HStack(spacing: 8) {
+                    ForEach([250, 500, 750], id: \.self) { amount in
+                        Button { waterMl = min(waterMl + amount, goalMl + 500) } label: {
+                            Text("+\(amount)ml")
+                                .font(.arCaption())
+                                .foregroundColor(.arPrimary)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 8)
+                                .background(Color.arPrimary.opacity(0.1))
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                                .overlay(RoundedRectangle(cornerRadius: 8)
+                                    .stroke(Color.arPrimary.opacity(0.25), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    Button {
+                        if waterMl > 0 { waterMl = max(waterMl - 250, 0) }
+                    } label: {
+                        Image(systemName: "minus")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(.arTextMuted)
+                            .frame(width: 36, height: 34)
+                            .background(Color.white.opacity(0.05))
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                            .overlay(RoundedRectangle(cornerRadius: 8)
+                                .stroke(Color.white.opacity(0.08), lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(16)
+        }
+    }
+}
+
+// MARK: - Log Meal Sheet
+
+struct LogMealSheet: View {
+    @Binding var isPresented: Bool
+    @State private var mealType = "Breakfast"
+    @State private var items    = ""
+    @State private var calories = ""
+    @State private var protein  = ""
+    @State private var carbs    = ""
+    @State private var fats     = ""
+
+    private let mealTypes = ["Breakfast", "Lunch", "Dinner", "Snack", "Pre-Workout", "Post-Workout"]
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                LinearGradient.arBg.ignoresSafeArea()
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 16) {
+                        // Meal type selector
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("MEAL TYPE").font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    ForEach(mealTypes, id: \.self) { mt in
+                                        let on = mealType == mt
+                                        Button { mealType = mt } label: {
+                                            Text(mt)
+                                                .font(.arCaption())
+                                                .foregroundColor(on ? .white : .arTextSub)
+                                                .padding(.horizontal, 14).padding(.vertical, 8)
+                                                .background(on ? Color.arSuccess : Color.white.opacity(0.05))
+                                                .clipShape(Capsule())
+                                                .overlay(Capsule().stroke(on ? Color.arSuccess : Color.white.opacity(0.1), lineWidth: 1))
+                                        }
+                                        .buttonStyle(.plain)
+                                        .animation(.easeInOut(duration: 0.15), value: on)
+                                    }
+                                }
+                            }
+                        }
+
+                        LogField(label: "FOOD ITEMS", placeholder: "e.g. Oatmeal, Protein shake, Banana", text: $items)
+                        LogField(label: "CALORIES (kcal)", placeholder: "485", text: $calories, keyboard: .numberPad)
+
+                        // Macros row
+                        HStack(spacing: 12) {
+                            LogField(label: "PROTEIN (g)", placeholder: "32", text: $protein, keyboard: .numberPad)
+                            LogField(label: "CARBS (g)",   placeholder: "68", text: $carbs,   keyboard: .numberPad)
+                            LogField(label: "FATS (g)",    placeholder: "12", text: $fats,    keyboard: .numberPad)
+                        }
+
+                        Button {
+                            isPresented = false
+                        } label: {
+                            Text("Log Meal")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity).padding(.vertical, 15)
+                                .background(Color.arSuccess)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(items.isEmpty || calories.isEmpty)
+                        .opacity(items.isEmpty || calories.isEmpty ? 0.4 : 1)
+                    }
+                    .padding(20)
+                }
+            }
+            .navigationTitle("Log Meal")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Color(hex: "161616"), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { isPresented = false }.foregroundColor(.arTextSub)
+                }
+            }
+        }
     }
 }
 

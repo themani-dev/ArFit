@@ -2,12 +2,23 @@ import SwiftUI
 
 struct DashboardView: View {
     private let today = Date().formatted(.dateTime.weekday(.wide).month(.wide).day())
+    @State private var showProfile = false
+
+    private var greeting: String {
+        let h = Calendar.current.component(.hour, from: Date())
+        switch h {
+        case 5..<12:  return "Good Morning!"
+        case 12..<17: return "Good Afternoon!"
+        case 17..<21: return "Good Evening!"
+        default:      return "Good Night!"
+        }
+    }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 20) {
-                // Header
-                ScreenHeader(title: "Welcome Back!", subtitle: today)
+                // Header with profile avatar
+                DashboardHeader(title: greeting, subtitle: today) { showProfile = true }
                     .padding(.top, 8)
 
                 // 2×2 stat grid
@@ -60,6 +71,58 @@ struct DashboardView: View {
             .padding(.horizontal, 16)
         }
         .background(.clear)
+        .sheet(isPresented: $showProfile) {
+            NavigationStack {
+                ZStack {
+                    LinearGradient.arBg.ignoresSafeArea()
+                    ProfileView()
+                }
+                .navigationTitle("Profile")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(Color(hex: "161616"), for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { showProfile = false }
+                            .foregroundColor(.arPrimary)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Dashboard Header
+
+private struct DashboardHeader: View {
+    let title: String
+    let subtitle: String
+    let onProfileTap: () -> Void
+
+    var body: some View {
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.arTitle())
+                    .foregroundColor(.arText)
+                Text(subtitle)
+                    .font(.arCaption())
+                    .foregroundColor(.arTextSub)
+            }
+            Spacer()
+            // Profile avatar button
+            Button(action: onProfileTap) {
+                Image(systemName: "person.fill")
+                    .font(.system(size: 17, weight: .medium))
+                    .foregroundColor(.arTextSub)
+                    .frame(width: 40, height: 40)
+                    .background(Color(hex: "222222"))
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Color.white.opacity(0.1), lineWidth: 1.5))
+                    .shadow(color: Color.black.opacity(0.4), radius: 6, y: 2)
+            }
+            .buttonStyle(.plain)
+        }
     }
 }
 

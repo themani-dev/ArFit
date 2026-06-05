@@ -2,11 +2,17 @@ import SwiftUI
 import Charts
 
 struct ActivityView: View {
+    @State private var showLog = false
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 20) {
-                ScreenHeader(title: "Activity", subtitle: "Monitor your daily movement")
-                    .padding(.top, 8)
+                ScreenHeader(
+                    title: "Activity",
+                    subtitle: "Monitor your daily movement",
+                    trailingButton: { AnyView(FabButton { showLog = true }) }
+                )
+                .padding(.top, 8)
 
                 // Steps progress
                 StepsProgressCard()
@@ -32,6 +38,7 @@ struct ActivityView: View {
             .padding(.horizontal, 16)
         }
         .background(.clear)
+        .sheet(isPresented: $showLog) { LogActivitySheet(isPresented: $showLog) }
     }
 }
 
@@ -259,6 +266,86 @@ private struct AchievementRow: View {
         .background(achievement.accent.opacity(0.06))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(achievement.accent.opacity(0.15), lineWidth: 1))
+    }
+}
+
+// MARK: - Log Activity Sheet
+
+private struct LogActivitySheet: View {
+    @Binding var isPresented: Bool
+    @State private var activityName = ""
+    @State private var duration     = ""
+    @State private var calories     = ""
+    @State private var steps        = ""
+    @State private var notes        = ""
+
+    private let suggestions = ["Walking", "Running", "Cycling", "Swimming", "Yoga", "Hiking", "Jump Rope"]
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                LinearGradient.arBg.ignoresSafeArea()
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 16) {
+                        // Quick suggestions
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("QUICK SELECT").font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    ForEach(suggestions, id: \.self) { s in
+                                        Button { activityName = s } label: {
+                                            Text(s)
+                                                .font(.arCaption())
+                                                .foregroundColor(activityName == s ? .white : .arTextSub)
+                                                .padding(.horizontal, 14).padding(.vertical, 8)
+                                                .background(activityName == s ? Color.arPrimary : Color.white.opacity(0.05))
+                                                .clipShape(Capsule())
+                                                .overlay(Capsule().stroke(activityName == s ? Color.arPrimary : Color.white.opacity(0.1), lineWidth: 1))
+                                        }
+                                        .buttonStyle(.plain)
+                                        .animation(.easeInOut(duration: 0.15), value: activityName == s)
+                                    }
+                                }
+                            }
+                        }
+
+                        LogField(label: "ACTIVITY NAME", placeholder: "e.g. Morning Walk", text: $activityName)
+
+                        HStack(spacing: 12) {
+                            LogField(label: "DURATION (min)", placeholder: "30",  text: $duration, keyboard: .numberPad)
+                            LogField(label: "CALORIES (kcal)", placeholder: "180", text: $calories, keyboard: .numberPad)
+                        }
+
+                        LogField(label: "STEPS (optional)", placeholder: "3,500", text: $steps, keyboard: .numberPad)
+                        LogField(label: "NOTES (optional)", placeholder: "How did it feel?", text: $notes)
+
+                        Button {
+                            isPresented = false
+                        } label: {
+                            Text("Log Activity")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity).padding(.vertical, 15)
+                                .background(Color.arPrimary)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(activityName.isEmpty || duration.isEmpty)
+                        .opacity(activityName.isEmpty || duration.isEmpty ? 0.4 : 1)
+                    }
+                    .padding(20)
+                }
+            }
+            .navigationTitle("Log Activity")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Color(hex: "161616"), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { isPresented = false }.foregroundColor(.arTextSub)
+                }
+            }
+        }
     }
 }
 
