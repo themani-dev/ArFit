@@ -2,14 +2,24 @@ import SwiftUI
 
 // MARK: - Workout
 
+struct ExerciseEntry: Identifiable {
+    let id = UUID()
+    let name: String
+    let sets: Int
+    let reps: Int
+    let weight: String
+}
+
 struct WorkoutSession: Identifiable {
     let id = UUID()
     let name: String
     let type: WorkoutType
     let duration: Int
     let calories: Int
-    let exerciseCount: Int
+    let exercises: [ExerciseEntry]
     let daysAgo: Int
+
+    var exerciseCount: Int { exercises.count }
 
     enum WorkoutType: String, CaseIterable {
         case strength = "Strength"

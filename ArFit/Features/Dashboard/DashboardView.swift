@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct DashboardView: View {
+    @EnvironmentObject private var auth: AuthManager
     private let today = Date().formatted(.dateTime.weekday(.wide).month(.wide).day())
     @State private var showProfile = false
 
@@ -14,6 +15,9 @@ struct DashboardView: View {
         }
     }
 
+    private var calorieGoal:  Int { auth.profile?.calorieGoal  ?? 2000 }
+    private var proteinGoal:  Int { auth.profile?.proteinGoal  ?? 150  }
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 20) {
@@ -25,25 +29,25 @@ struct DashboardView: View {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                     StatCard(
                         title: "Calories",
-                        current: "\(MockData.caloriesConsumed)",
-                        goal: "\(MockData.caloriesGoal)",
+                        current: MockData.caloriesConsumed.formatted(),
+                        goal: calorieGoal.formatted(),
                         unit: "kcal",
-                        progress: Double(MockData.caloriesConsumed) / Double(MockData.caloriesGoal),
+                        progress: Double(MockData.caloriesConsumed) / Double(calorieGoal),
                         accent: .arWarning
                     )
                     StatCard(
                         title: "Protein",
                         current: "\(MockData.proteinConsumed)",
-                        goal: "\(MockData.proteinGoal)",
+                        goal: "\(proteinGoal)",
                         unit: "g",
-                        progress: Double(MockData.proteinConsumed) / Double(MockData.proteinGoal),
+                        progress: Double(MockData.proteinConsumed) / Double(proteinGoal),
                         accent: .arSuccess
                     )
                     StatCard(
                         title: "Steps",
-                        current: "\(MockData.stepsToday.formatted())",
-                        goal: "10k",
-                        unit: "",
+                        current: MockData.stepsToday.formatted(),
+                        goal: MockData.stepsGoal.formatted(),
+                        unit: "steps",
                         progress: Double(MockData.stepsToday) / Double(MockData.stepsGoal),
                         accent: .arPrimary
                     )

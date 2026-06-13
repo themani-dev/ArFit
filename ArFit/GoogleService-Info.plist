@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>681164713830-479hua731p4q2u5d8piflo14r4aafdrq.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.681164713830-479hua731p4q2u5d8piflo14r4aafdrq</string>
+	<key>API_KEY</key>
+	<string>AIzaSyA1LuNKfOR_Vl5HJEnolwXJVX47_2u9u3s</string>
+	<key>GCM_SENDER_ID</key>
+	<string>681164713830</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.company.Arfit</string>
+	<key>PROJECT_ID</key>
+	<string>arfit-auth</string>
+	<key>STORAGE_BUCKET</key>
+	<string>arfit-auth.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:681164713830:ios:c92b3c4a570cc140e562a7</string>
+</dict>
+</plist>

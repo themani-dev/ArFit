@@ -356,69 +356,89 @@ private struct WaterTrackerCard: View {
 
 struct LogMealSheet: View {
     @Binding var isPresented: Bool
-    @State private var mealType = "Breakfast"
-    @State private var items    = ""
-    @State private var calories = ""
-    @State private var protein  = ""
-    @State private var carbs    = ""
-    @State private var fats     = ""
+    @State private var mealType  = "Breakfast"
+    @State private var items     = ""
+    @State private var calories  = ""
+    @State private var protein   = ""
+    @State private var carbs     = ""
+    @State private var fats      = ""
+    @State private var didSubmit = false
 
     private let mealTypes = ["Breakfast", "Lunch", "Dinner", "Snack", "Pre-Workout", "Post-Workout"]
+    private var canSubmit: Bool { !items.isEmpty && !calories.isEmpty }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 LinearGradient.arBg.ignoresSafeArea()
-                ScrollView(showsIndicators: false) {
+                if didSubmit {
                     VStack(spacing: 16) {
-                        // Meal type selector
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("MEAL TYPE").font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                HStack(spacing: 8) {
-                                    ForEach(mealTypes, id: \.self) { mt in
-                                        let on = mealType == mt
-                                        Button { mealType = mt } label: {
-                                            Text(mt)
-                                                .font(.arCaption())
-                                                .foregroundColor(on ? .white : .arTextSub)
-                                                .padding(.horizontal, 14).padding(.vertical, 8)
-                                                .background(on ? Color.arSuccess : Color.white.opacity(0.05))
-                                                .clipShape(Capsule())
-                                                .overlay(Capsule().stroke(on ? Color.arSuccess : Color.white.opacity(0.1), lineWidth: 1))
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 56))
+                            .foregroundColor(.arSuccess)
+                            .transition(.scale.combined(with: .opacity))
+                        Text("Meal Logged!")
+                            .font(.arTitle()).foregroundColor(.arText)
+                        Text("\(mealType) • \(calories) kcal")
+                            .font(.arBody()).foregroundColor(.arTextSub)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .transition(.opacity)
+                } else {
+                    ScrollView(showsIndicators: false) {
+                        VStack(spacing: 16) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("MEAL TYPE").font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 8) {
+                                        ForEach(mealTypes, id: \.self) { mt in
+                                            let on = mealType == mt
+                                            Button { mealType = mt } label: {
+                                                Text(mt)
+                                                    .font(.arCaption())
+                                                    .foregroundColor(on ? .white : .arTextSub)
+                                                    .padding(.horizontal, 14).padding(.vertical, 8)
+                                                    .background(on ? Color.arSuccess : Color.white.opacity(0.05))
+                                                    .clipShape(Capsule())
+                                                    .overlay(Capsule().stroke(on ? Color.arSuccess : Color.white.opacity(0.1), lineWidth: 1))
+                                            }
+                                            .buttonStyle(.plain)
+                                            .animation(.easeInOut(duration: 0.15), value: on)
                                         }
-                                        .buttonStyle(.plain)
-                                        .animation(.easeInOut(duration: 0.15), value: on)
                                     }
                                 }
                             }
-                        }
 
-                        LogField(label: "FOOD ITEMS", placeholder: "e.g. Oatmeal, Protein shake, Banana", text: $items)
-                        LogField(label: "CALORIES (kcal)", placeholder: "485", text: $calories, keyboard: .numberPad)
+                            LogField(label: "FOOD ITEMS", placeholder: "e.g. Oatmeal, Protein shake, Banana", text: $items)
+                            LogField(label: "CALORIES (kcal)", placeholder: "485", text: $calories, keyboard: .numberPad)
 
-                        // Macros row
-                        HStack(spacing: 12) {
-                            LogField(label: "PROTEIN (g)", placeholder: "32", text: $protein, keyboard: .numberPad)
-                            LogField(label: "CARBS (g)",   placeholder: "68", text: $carbs,   keyboard: .numberPad)
-                            LogField(label: "FATS (g)",    placeholder: "12", text: $fats,    keyboard: .numberPad)
-                        }
+                            HStack(spacing: 12) {
+                                LogField(label: "PROTEIN (g)", placeholder: "32", text: $protein, keyboard: .numberPad)
+                                LogField(label: "CARBS (g)",   placeholder: "68", text: $carbs,   keyboard: .numberPad)
+                                LogField(label: "FATS (g)",    placeholder: "12", text: $fats,    keyboard: .numberPad)
+                            }
 
-                        Button {
-                            isPresented = false
-                        } label: {
-                            Text("Log Meal")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity).padding(.vertical, 15)
-                                .background(Color.arSuccess)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                            Button {
+                                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+                                    didSubmit = true
+                                }
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) {
+                                    isPresented = false
+                                }
+                            } label: {
+                                Text("Log Meal")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundColor(.white)
+                                    .frame(maxWidth: .infinity).padding(.vertical, 15)
+                                    .background(canSubmit ? Color.arSuccess : Color.arSuccess.opacity(0.4))
+                                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!canSubmit)
                         }
-                        .buttonStyle(.plain)
-                        .disabled(items.isEmpty || calories.isEmpty)
-                        .opacity(items.isEmpty || calories.isEmpty ? 0.4 : 1)
+                        .padding(20)
                     }
-                    .padding(20)
                 }
             }
             .navigationTitle("Log Meal")

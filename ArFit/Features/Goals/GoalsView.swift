@@ -22,8 +22,19 @@ struct GoalsView: View {
                 // Active goals
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Active Goals").font(.arSubhead()).foregroundColor(.arText)
-                    ForEach(MockData.goals) { goal in
-                        GoalCard(goal: goal)
+                    if MockData.goals.isEmpty {
+                        EmptyStateView(
+                            icon: "target",
+                            title: "No active goals",
+                            message: "Set a goal to track your fitness milestones and stay motivated.",
+                            accent: .arWarning,
+                            action: { showAdd = true },
+                            actionLabel: "Set Goal"
+                        )
+                    } else {
+                        ForEach(MockData.goals) { goal in
+                            GoalCard(goal: goal)
+                        }
                     }
                 }
 
@@ -45,14 +56,22 @@ struct GoalsView: View {
 // MARK: - Overall stats
 
 private struct OverallStatsCard: View {
+    private var activeCount: Int { MockData.goals.count }
+    private var avgProgress: Int {
+        guard !MockData.goals.isEmpty else { return 0 }
+        let sum = MockData.goals.reduce(0.0) { $0 + $1.progress }
+        return Int((sum / Double(MockData.goals.count)) * 100)
+    }
+    private var completedCount: Int { MockData.milestones.filter(\.completed).count }
+
     var body: some View {
         AccentCardView(accent: .arWarning) {
             HStack(spacing: 0) {
-                GoalStat(value: "4",  label: "Active Goals")
+                GoalStat(value: "\(activeCount)",    label: "Active Goals")
                 Divider().frame(height: 32).background(Color.white.opacity(0.08))
-                GoalStat(value: "12", label: "Completed")
+                GoalStat(value: "\(completedCount)", label: "Completed")
                 Divider().frame(height: 32).background(Color.white.opacity(0.08))
-                GoalStat(value: "68%", label: "Avg Progress")
+                GoalStat(value: "\(avgProgress)%",   label: "Avg Progress")
             }
             .padding(.vertical, 6)
         }

@@ -33,10 +33,6 @@ struct MainTabView: View {
         ZStack(alignment: .bottom) {
             LinearGradient.arBg.ignoresSafeArea()
 
-            // Page-style TabView: swipe left/right switches tabs natively.
-            // No ignoresSafeArea(.top) on pages — content stays below Dynamic Island.
-            // safeAreaInset adds invisible bottom padding inside each ScrollView so
-            // the last card isn't hidden behind the floating nav bar.
             TabView(selection: $selection) {
                 ForEach(Array(ArTab.allCases.enumerated()), id: \.offset) { index, tab in
                     tabContent(for: tab)
@@ -47,14 +43,13 @@ struct MainTabView: View {
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .ignoresSafeArea(edges: .bottom) // background bleeds to screen bottom only
+            .ignoresSafeArea(edges: .bottom)
 
-            // Floating nav bar sits on the front layer — no reserved space below content
             FloatingTabBar(selection: $selection)
                 .padding(.horizontal, 20)
                 .padding(.bottom, 28)
         }
-        .ignoresSafeArea(.keyboard)
+        .ignoresSafeArea(edges: .bottom)
     }
 
     @ViewBuilder
@@ -93,9 +88,8 @@ struct FloatingTabBar: View {
             RoundedRectangle(cornerRadius: 36)
                 .fill(.ultraThinMaterial)
                 .overlay(
-                    // Thin white rim gives the glass edge
                     RoundedRectangle(cornerRadius: 36)
-                        .stroke(Color.white.opacity(0.18), lineWidth: 1)
+                        .stroke(Color.white.opacity(0.12), lineWidth: 1)
                 )
         )
         .shadow(color: Color.black.opacity(0.55), radius: 28, y: 10)
@@ -105,16 +99,16 @@ struct FloatingTabBar: View {
 // MARK: - Floating Tab Item
 
 struct FloatingTabItem: View {
-    let tab: ArTab
+    let tab:        ArTab
     let isSelected: Bool
-    let action: () -> Void
+    let action:     () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Image(systemName: tab.icon)
                     .font(.system(size: 15, weight: isSelected ? .semibold : .regular))
-                    .foregroundColor(isSelected ? .white : Color(hex: "777777"))
+                    .foregroundColor(isSelected ? .white : Color(hex: "666666"))
 
                 if isSelected {
                     Text(tab.label)

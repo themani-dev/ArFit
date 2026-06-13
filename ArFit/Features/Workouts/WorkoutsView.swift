@@ -46,12 +46,25 @@ struct WorkoutsView: View {
                 }
 
                 // Workout cards
-                VStack(spacing: 12) {
-                    ForEach(filtered) { workout in
-                        Button { tappedWorkout = workout } label: {
-                            WorkoutCard(workout: workout)
+                if filtered.isEmpty {
+                    EmptyStateView(
+                        icon: "dumbbell",
+                        title: "No workouts found",
+                        message: selectedType == nil
+                            ? "Log your first workout to get started."
+                            : "No \(selectedType!.rawValue.lowercased()) sessions yet. Log one to track your progress.",
+                        accent: selectedType?.color ?? .arPrimary,
+                        action: { showAdd = true },
+                        actionLabel: "Log Workout"
+                    )
+                } else {
+                    VStack(spacing: 12) {
+                        ForEach(filtered) { workout in
+                            Button { tappedWorkout = workout } label: {
+                                WorkoutCard(workout: workout)
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
 
@@ -197,64 +210,87 @@ private struct AiWorkoutRec: View {
 
 struct LogWorkoutSheet: View {
     @Binding var isPresented: Bool
-    @State private var name     = ""
-    @State private var type     = WorkoutSession.WorkoutType.strength
-    @State private var duration = ""
-    @State private var calories = ""
-    @State private var notes    = ""
+    @State private var name      = ""
+    @State private var type      = WorkoutSession.WorkoutType.strength
+    @State private var duration  = ""
+    @State private var calories  = ""
+    @State private var notes     = ""
+    @State private var didSubmit = false
+
+    private var canSubmit: Bool { !name.isEmpty && !duration.isEmpty }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 LinearGradient.arBg.ignoresSafeArea()
-                ScrollView(showsIndicators: false) {
+                if didSubmit {
+                    // Success state
                     VStack(spacing: 16) {
-                        LogField(label: "WORKOUT NAME", placeholder: "e.g. Upper Body Strength", text: $name)
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 56))
+                            .foregroundColor(.arSuccess)
+                            .transition(.scale.combined(with: .opacity))
+                        Text("Workout Logged!")
+                            .font(.arTitle()).foregroundColor(.arText)
+                        Text("\(name) • \(duration) min")
+                            .font(.arBody()).foregroundColor(.arTextSub)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .transition(.opacity)
+                } else {
+                    ScrollView(showsIndicators: false) {
+                        VStack(spacing: 16) {
+                            LogField(label: "WORKOUT NAME", placeholder: "e.g. Upper Body Strength", text: $name)
 
-                        // Type picker
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("TYPE")
-                                .font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
-                            HStack(spacing: 8) {
-                                ForEach(WorkoutSession.WorkoutType.allCases, id: \.self) { t in
-                                    let on = type == t
-                                    Button { type = t } label: {
-                                        Text(t.rawValue)
-                                            .font(.arCaption())
-                                            .foregroundColor(on ? .white : .arTextSub)
-                                            .padding(.horizontal, 14).padding(.vertical, 8)
-                                            .background(on ? t.color : Color.white.opacity(0.05))
-                                            .clipShape(Capsule())
-                                            .overlay(Capsule().stroke(on ? t.color : Color.white.opacity(0.1), lineWidth: 1))
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("TYPE")
+                                    .font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
+                                HStack(spacing: 8) {
+                                    ForEach(WorkoutSession.WorkoutType.allCases, id: \.self) { t in
+                                        let on = type == t
+                                        Button { type = t } label: {
+                                            Text(t.rawValue)
+                                                .font(.arCaption())
+                                                .foregroundColor(on ? .white : .arTextSub)
+                                                .padding(.horizontal, 14).padding(.vertical, 8)
+                                                .background(on ? t.color : Color.white.opacity(0.05))
+                                                .clipShape(Capsule())
+                                                .overlay(Capsule().stroke(on ? t.color : Color.white.opacity(0.1), lineWidth: 1))
+                                        }
+                                        .buttonStyle(.plain)
+                                        .animation(.easeInOut(duration: 0.15), value: on)
                                     }
-                                    .buttonStyle(.plain)
-                                    .animation(.easeInOut(duration: 0.15), value: on)
                                 }
                             }
-                        }
 
-                        HStack(spacing: 12) {
-                            LogField(label: "DURATION (min)", placeholder: "45", text: $duration, keyboard: .numberPad)
-                            LogField(label: "CALORIES (kcal)", placeholder: "320", text: $calories, keyboard: .numberPad)
-                        }
+                            HStack(spacing: 12) {
+                                LogField(label: "DURATION (min)", placeholder: "45", text: $duration, keyboard: .numberPad)
+                                LogField(label: "CALORIES (kcal)", placeholder: "320", text: $calories, keyboard: .numberPad)
+                            }
 
-                        LogField(label: "NOTES (optional)", placeholder: "How did it feel?", text: $notes)
+                            LogField(label: "NOTES (optional)", placeholder: "How did it feel?", text: $notes)
 
-                        Button {
-                            isPresented = false
-                        } label: {
-                            Text("Log Workout")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity).padding(.vertical, 15)
-                                .background(Color.arPrimary)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                            Button {
+                                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+                                    didSubmit = true
+                                }
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) {
+                                    isPresented = false
+                                }
+                            } label: {
+                                Text("Log Workout")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundColor(.white)
+                                    .frame(maxWidth: .infinity).padding(.vertical, 15)
+                                    .background(canSubmit ? Color.arPrimary : Color.arPrimary.opacity(0.4))
+                                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!canSubmit)
                         }
-                        .buttonStyle(.plain)
-                        .disabled(name.isEmpty || duration.isEmpty)
-                        .opacity(name.isEmpty || duration.isEmpty ? 0.4 : 1)
+                        .padding(20)
                     }
-                    .padding(20)
                 }
             }
             .navigationTitle("Log Workout")
@@ -303,19 +339,33 @@ private struct WorkoutDetailSheet: View {
                             .padding(16)
                         }
 
-                        // Placeholder for exercise breakdown
-                        AccentCardView(accent: .arTextMuted) {
+                        // Exercise breakdown
+                        AccentCardView(accent: workout.type.color) {
                             VStack(alignment: .leading, spacing: 12) {
-                                Text("EXERCISES").font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
-                                ForEach(0..<workout.exerciseCount, id: \.self) { i in
+                                Text("EXERCISES")
+                                    .font(.arLabel()).foregroundColor(.arTextSub).kerning(0.5)
+                                ForEach(Array(workout.exercises.enumerated()), id: \.element.id) { i, ex in
                                     HStack {
-                                        Circle().fill(workout.type.color.opacity(0.4)).frame(width: 8, height: 8)
-                                        Text("Exercise \(i + 1)")
-                                            .font(.arBody()).foregroundColor(.arText)
+                                        Text("\(i + 1)")
+                                            .font(.arMicro())
+                                            .foregroundColor(.arTextMuted)
+                                            .frame(width: 18)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(ex.name)
+                                                .font(.arBodyMed()).foregroundColor(.arText)
+                                            Text(ex.weight)
+                                                .font(.arMicro()).foregroundColor(.arTextSub)
+                                        }
                                         Spacer()
-                                        Text("3 × 10").font(.arCaption()).foregroundColor(.arTextSub)
+                                        Text("\(ex.sets) × \(ex.reps)")
+                                            .font(.arCaption())
+                                            .foregroundColor(workout.type.color)
+                                            .padding(.horizontal, 10)
+                                            .padding(.vertical, 4)
+                                            .background(workout.type.color.opacity(0.12))
+                                            .clipShape(Capsule())
                                     }
-                                    if i < workout.exerciseCount - 1 {
+                                    if i < workout.exercises.count - 1 {
                                         Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1)
                                     }
                                 }

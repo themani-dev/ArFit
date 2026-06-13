@@ -9,17 +9,13 @@ struct SplashView: View {
             LinearGradient.arBg.ignoresSafeArea()
 
             VStack(spacing: 20) {
-                // Logo icon
-                ZStack {
-                    Color(hex: "1a1a1a")
-                        .frame(width: 80, height: 80)
-                        .clipShape(RoundedRectangle(cornerRadius: 24))
-                        .shadow(color: Color.black.opacity(0.5), radius: 12, y: 4)
-
-                    Image(systemName: "figure.strengthtraining.traditional")
-                        .font(.system(size: 34, weight: .semibold))
-                        .foregroundColor(.white)
-                }
+                // App icon
+                Image("ArFitLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 110, height: 110)
+                    .clipShape(RoundedRectangle(cornerRadius: 26))
+                    .shadow(color: Color.black.opacity(0.5), radius: 14, y: 6)
 
                 // Wordmark
                 VStack(spacing: 4) {

@@ -1,34 +1,31 @@
 import SwiftUI
-
-enum AppScreen {
-    case splash, auth, main
-}
-
 struct ContentView: View {
-    @State private var screen: AppScreen = .main
-
+    @EnvironmentObject private var auth: AuthManager
+    @State private var splashDone = false
     var body: some View {
         ZStack {
             LinearGradient.arBg.ignoresSafeArea()
-
-            switch screen {
-            case .splash:
-                SplashView()
-                    .transition(.opacity)
+            if !splashDone {
+                SplashView().transition(.opacity)
                     .onAppear {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 3.2) {
-                            withAnimation(.easeInOut(duration: 0.5)) {
-                                screen = .auth
-                            }
+                            withAnimation(.easeInOut(duration: 0.5)) { splashDone = true }
                         }
                     }
-            case .auth:
-                AuthView { withAnimation(.easeInOut(duration: 0.4)) { screen = .main } }
-                    .transition(.opacity)
-            case .main:
-                MainTabView()
-                    .transition(.opacity)
+            } else if !auth.isSignedIn {
+                AuthFlowView().transition(.opacity)
+            } else if auth.needsDisplayName {
+                PreferredNameView().transition(.opacity)
+            } else if auth.needsOnboarding {
+                OnboardingView().transition(.opacity)
+            } else {
+                MainTabView().transition(.opacity)
             }
         }
+        .animation(.easeInOut(duration: 0.4), value: splashDone)
+        .animation(.easeInOut(duration: 0.4), value: auth.isSignedIn)
+        .animation(.easeInOut(duration: 0.4), value: auth.needsDisplayName)
+        .animation(.easeInOut(duration: 0.4), value: auth.needsOnboarding)
+        .hideKeyboardOnTap()
     }
 }

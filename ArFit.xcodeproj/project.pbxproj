@@ -9,50 +9,94 @@
 /* Begin PBXBuildFile section */
 		02ABE4174F789BE3D80D8BD0 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F4BA2940DF6AC270745355 /* MainTabView.swift */; };
 		0B449D35B60880A92F6C37C2 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8B14BEF92275B375B04022 /* Colors.swift */; };
+		152A5874B25EC9DABF49E804 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B986D61E0259D9A3843B295 /* ForgotPasswordView.swift */; };
 		23306F8791B3C2210F8D766F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB75F6B4DE090A55ECEEB4A /* ContentView.swift */; };
 		2B4BE5AD3AE7988A1AB3144C /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148DF859A24DCE56DCF7AF6D /* Components.swift */; };
 		3450869164104F12D6BA3B9D /* ArFitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D21FEC7EB2E9DB430C6A242 /* ArFitApp.swift */; };
+		34C99D36AD2101F4CD8C58CD /* icon.PNG in Resources */ = {isa = PBXBuildFile; fileRef = C004C7174D7FB8B8EF9BC72D /* icon.PNG */; };
+		36209D7351C68E8713C62CAA /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 6B81A7D0554A1E1C58C27DAD /* FirebaseAuth */; };
 		3DAF66BCBF624967EA6D089A /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7549F69BCEC37A42FF92A9C /* ActivityView.swift */; };
+		446D99D3654943E733A76359 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F2ED31CC27072FA2234F27 /* ProfileView.swift */; };
+		54EFB659AE54ACE6E4DD3AEF /* OTPVerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C44966B0DA491D55DDB068FF /* OTPVerificationView.swift */; };
 		567187556B102AF83672FD0D /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4364901EB470C1465D3DA9 /* Typography.swift */; };
 		571BEAE0F726B79F5370D413 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CADC761F23D4B939FA979CEB /* SplashView.swift */; };
-		5A2137759FF19FE3E9005A8C /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AEAF5F5E81E43AF82E598A /* AuthView.swift */; };
+		62D093EB3E2E734366B8802A /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327F5F195B8CA3DE99F834EB /* SignUpView.swift */; };
+		6B5FA98C367434A454031504 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 15CBA7170D30F58835A710E2 /* GoogleSignIn */; };
+		6FEBA90682CE4258A5623113 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F444D56373B55B78BD0B6FC /* AppConfig.swift */; };
+		7104F8850C9A6FBDC9230D74 /* NewPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 036D19009B3B0704F4579C79 /* NewPasswordView.swift */; };
+		72AB9228B7F2A6FF7B5DE96A /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69DEFFFC857F07E05875927F /* APIClient.swift */; };
+		7614E5B944355FD8E575053B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 25A5D6970B39E5DF01DE496B /* GoogleService-Info.plist */; };
+		7EA2571D47A026915466A0F4 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4467FF58173DD3AC8D26F394 /* AuthManager.swift */; };
 		7F93CBDC9CDBF6AEC155561E /* NutritionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDD502946026AEE2D2D82007 /* NutritionView.swift */; };
 		84B1A637887F64345C52FA3D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CBF1A1437F7948552E7D5644 /* Assets.xcassets */; };
+		88A9C4FEF84DF3386656828F /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4C13889FE457C1C6E229D8B0 /* FirebaseCore */; };
+		AFF3887601D0780671BAEFE0 /* appicon.PNG in Resources */ = {isa = PBXBuildFile; fileRef = 0448181318799B8565D20FDF /* appicon.PNG */; };
+		B846DB695C0111DEDC4F10AA /* UserProfileData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E52D2F054C66CACE0676A3 /* UserProfileData.swift */; };
 		BA6CDAB431CC4EAA135A5BFE /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4835E678A9E332382A461C1D /* DashboardView.swift */; };
+		C9D482FE35A1CE603AB56966 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77D1084533C3484189E8C24 /* SignInView.swift */; };
 		CDAF3AD9F911B7D9286F7E68 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05FD4B1DAFFC8D21F2B98B5 /* Models.swift */; };
 		D38A0AC2548DD6F46D960C81 /* GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02CAAF6966A05A62BC343C10 /* GoalsView.swift */; };
 		DA5F3B8A0A317018C776F264 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F91B4691D6A816F6BD55543 /* MockData.swift */; };
 		DEBF0B48CAC1A4AA5C76EE9E /* WorkoutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00467CE0AAB36617B2744A18 /* WorkoutsView.swift */; };
+		E022FF7716F54C1AAAD32984 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 52C2C66E5E3E4367BB7A82F6 /* GoogleSignInSwift */; };
+		E0C516F83429D61EAD145C5F /* AuthFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 083B1287F386645D2A1C9D40 /* AuthFlowView.swift */; };
+		EFCA156677DECA17D75259F4 /* AuthComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADF4C9B4467094E53034E986 /* AuthComponents.swift */; };
+		F5B848F1AF54EABD1CE24E90 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DB79C98226DC13FF3127941 /* HealthKit.framework */; };
+		FF94398879961628B2CEA6AF /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EFC964D27E9D6987CF44C3A /* OnboardingView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		00467CE0AAB36617B2744A18 /* WorkoutsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutsView.swift; sourceTree = "<group>"; };
 		02CAAF6966A05A62BC343C10 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
+		036D19009B3B0704F4579C79 /* NewPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPasswordView.swift; sourceTree = "<group>"; };
+		0448181318799B8565D20FDF /* appicon.PNG */ = {isa = PBXFileReference; path = appicon.PNG; sourceTree = "<group>"; };
+		083B1287F386645D2A1C9D40 /* AuthFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthFlowView.swift; sourceTree = "<group>"; };
 		148DF859A24DCE56DCF7AF6D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		18F2ED31CC27072FA2234F27 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		25A5D6970B39E5DF01DE496B /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2D21FEC7EB2E9DB430C6A242 /* ArFitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArFitApp.swift; sourceTree = "<group>"; };
+		327F5F195B8CA3DE99F834EB /* SignUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
 		3F91B4691D6A816F6BD55543 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		4467FF58173DD3AC8D26F394 /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
 		4835E678A9E332382A461C1D /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		4DB79C98226DC13FF3127941 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		4F4364901EB470C1465D3DA9 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		5F444D56373B55B78BD0B6FC /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		69DEFFFC857F07E05875927F /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		7B986D61E0259D9A3843B295 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
+		7EFC964D27E9D6987CF44C3A /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		8BB75F6B4DE090A55ECEEB4A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		90AEAF5F5E81E43AF82E598A /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		96EFA00634BCCC25B8E4FFFE /* ArFit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ArFit.entitlements; sourceTree = "<group>"; };
 		99F4BA2940DF6AC270745355 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		A52D432D6E7EACDBA3FB75C1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A7549F69BCEC37A42FF92A9C /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
+		ADF4C9B4467094E53034E986 /* AuthComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthComponents.swift; sourceTree = "<group>"; };
 		BB8B14BEF92275B375B04022 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		C004C7174D7FB8B8EF9BC72D /* icon.PNG */ = {isa = PBXFileReference; path = icon.PNG; sourceTree = "<group>"; };
 		C05FD4B1DAFFC8D21F2B98B5 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		C2E52D2F054C66CACE0676A3 /* UserProfileData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileData.swift; sourceTree = "<group>"; };
+		C44966B0DA491D55DDB068FF /* OTPVerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPVerificationView.swift; sourceTree = "<group>"; };
 		CADC761F23D4B939FA979CEB /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		CBF1A1437F7948552E7D5644 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		D34F0B5481422EBD2E51746C /* ArFit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ArFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D34F0B5481422EBD2E51746C /* ArFit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ArFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EDD502946026AEE2D2D82007 /* NutritionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionView.swift; sourceTree = "<group>"; };
+		F77D1084533C3484189E8C24 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		4137AD2C2FD0BAF500BBB118 /* Profile */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Profile;
-			sourceTree = "<group>";
+/* Begin PBXFrameworksBuildPhase section */
+		1EAACA06D246159DB097EC9B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				36209D7351C68E8713C62CAA /* FirebaseAuth in Frameworks */,
+				88A9C4FEF84DF3386656828F /* FirebaseCore in Frameworks */,
+				6B5FA98C367434A454031504 /* GoogleSignIn in Frameworks */,
+				E022FF7716F54C1AAAD32984 /* GoogleSignInSwift in Frameworks */,
+				F5B848F1AF54EABD1CE24E90 /* HealthKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXFileSystemSynchronizedRootGroup section */
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		0D6498D6E5A9231AEF9A71BD /* Main */ = {
@@ -66,13 +110,14 @@
 		0FE0120359E351698B4A51EB /* Features */ = {
 			isa = PBXGroup;
 			children = (
-				4137AD2C2FD0BAF500BBB118 /* Profile */,
 				545373DBD8623E03C792F729 /* Activity */,
 				1DB9725EDA8B5BA4895C10AF /* Auth */,
 				97FB93E474775838C369054A /* Dashboard */,
 				6D5D17ACE2668AA31D314821 /* Goals */,
 				0D6498D6E5A9231AEF9A71BD /* Main */,
 				23AC7F91C0F206A37FA53032 /* Nutrition */,
+				378E62CA9507984811C73380 /* Onboarding */,
+				FDC1BEBA0445B87213EBCED1 /* Profile */,
 				7F860766F002A4BCD9FB264E /* Splash */,
 				582D17CE6C6ABE29EEA23DF6 /* Workouts */,
 			);
@@ -89,10 +134,24 @@
 			path = DesignSystem;
 			sourceTree = "<group>";
 		};
+		196FACE8BD611C532000F4CA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4DB79C98226DC13FF3127941 /* HealthKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		1DB9725EDA8B5BA4895C10AF /* Auth */ = {
 			isa = PBXGroup;
 			children = (
-				90AEAF5F5E81E43AF82E598A /* AuthView.swift */,
+				ADF4C9B4467094E53034E986 /* AuthComponents.swift */,
+				083B1287F386645D2A1C9D40 /* AuthFlowView.swift */,
+				7B986D61E0259D9A3843B295 /* ForgotPasswordView.swift */,
+				036D19009B3B0704F4579C79 /* NewPasswordView.swift */,
+				C44966B0DA491D55DDB068FF /* OTPVerificationView.swift */,
+				F77D1084533C3484189E8C24 /* SignInView.swift */,
+				327F5F195B8CA3DE99F834EB /* SignUpView.swift */,
 			);
 			path = Auth;
 			sourceTree = "<group>";
@@ -108,9 +167,20 @@
 		23C1B8E92A334C58DB88D1C0 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				E300BF8A5E3AF7CC2FCCF2E6 /* Auth */,
 				16B5278E1D27AE05A0FFFEC4 /* DesignSystem */,
+				8D8E8733EA23F37F07B9B7CB /* Models */,
+				AAC01A72995E6BAD0C385CC1 /* Network */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		378E62CA9507984811C73380 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				7EFC964D27E9D6987CF44C3A /* OnboardingView.swift */,
+			);
+			path = Onboarding;
 			sourceTree = "<group>";
 		};
 		545373DBD8623E03C792F729 /* Activity */ = {
@@ -148,7 +218,11 @@
 		85A078C37E8CB526D9258284 /* ArFit */ = {
 			isa = PBXGroup;
 			children = (
+				0448181318799B8565D20FDF /* appicon.PNG */,
+				96EFA00634BCCC25B8E4FFFE /* ArFit.entitlements */,
 				CBF1A1437F7948552E7D5644 /* Assets.xcassets */,
+				25A5D6970B39E5DF01DE496B /* GoogleService-Info.plist */,
+				C004C7174D7FB8B8EF9BC72D /* icon.PNG */,
 				A52D432D6E7EACDBA3FB75C1 /* Info.plist */,
 				C0E10E189C92979220BF035E /* App */,
 				23C1B8E92A334C58DB88D1C0 /* Core */,
@@ -157,6 +231,14 @@
 				D0D5E397816F98E4EAA6D8FB /* Models */,
 			);
 			path = ArFit;
+			sourceTree = "<group>";
+		};
+		8D8E8733EA23F37F07B9B7CB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C2E52D2F054C66CACE0676A3 /* UserProfileData.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 		97FB93E474775838C369054A /* Dashboard */ = {
@@ -173,6 +255,15 @@
 				D34F0B5481422EBD2E51746C /* ArFit.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		AAC01A72995E6BAD0C385CC1 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				69DEFFFC857F07E05875927F /* APIClient.swift */,
+				5F444D56373B55B78BD0B6FC /* AppConfig.swift */,
+			);
+			path = Network;
 			sourceTree = "<group>";
 		};
 		C0E10E189C92979220BF035E /* App */ = {
@@ -200,12 +291,29 @@
 			path = MockData;
 			sourceTree = "<group>";
 		};
+		E300BF8A5E3AF7CC2FCCF2E6 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				4467FF58173DD3AC8D26F394 /* AuthManager.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
 		FB647CCA38DCD09F75576EE9 = {
 			isa = PBXGroup;
 			children = (
 				85A078C37E8CB526D9258284 /* ArFit */,
+				196FACE8BD611C532000F4CA /* Frameworks */,
 				9F90B421CFCD2E210B933802 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		FDC1BEBA0445B87213EBCED1 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				18F2ED31CC27072FA2234F27 /* ProfileView.swift */,
+			);
+			path = Profile;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -217,16 +325,18 @@
 			buildPhases = (
 				A0F2BBBEA1AA47A2B60F0C6D /* Sources */,
 				66217CD1528B52FDB50AF82B /* Resources */,
+				1EAACA06D246159DB097EC9B /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				4137AD2C2FD0BAF500BBB118 /* Profile */,
-			);
 			name = ArFit;
 			packageProductDependencies = (
+				6B81A7D0554A1E1C58C27DAD /* FirebaseAuth */,
+				4C13889FE457C1C6E229D8B0 /* FirebaseCore */,
+				15CBA7170D30F58835A710E2 /* GoogleSignIn */,
+				52C2C66E5E3E4367BB7A82F6 /* GoogleSignInSwift */,
 			);
 			productName = ArFit;
 			productReference = D34F0B5481422EBD2E51746C /* ArFit.app */;
@@ -239,7 +349,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2640;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C0F7FD99BCDAD44CA962188D = {
+						DevelopmentTeam = "";
+					};
+				};
 			};
 			buildConfigurationList = F49730929D79AFBEE9A908E4 /* Build configuration list for PBXProject "ArFit" */;
 			developmentRegion = en;
@@ -250,6 +365,10 @@
 			);
 			mainGroup = FB647CCA38DCD09F75576EE9;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				26B716CDC3572ABBE7D30C25 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				4D9574DD68942984699A3769 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9F90B421CFCD2E210B933802 /* Products */;
 			projectDirPath = "";
@@ -266,6 +385,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				84B1A637887F64345C52FA3D /* Assets.xcassets in Resources */,
+				7614E5B944355FD8E575053B /* GoogleService-Info.plist in Resources */,
+				AFF3887601D0780671BAEFE0 /* appicon.PNG in Resources */,
+				34C99D36AD2101F4CD8C58CD /* icon.PNG in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -276,20 +398,32 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				72AB9228B7F2A6FF7B5DE96A /* APIClient.swift in Sources */,
 				3DAF66BCBF624967EA6D089A /* ActivityView.swift in Sources */,
+				6FEBA90682CE4258A5623113 /* AppConfig.swift in Sources */,
 				3450869164104F12D6BA3B9D /* ArFitApp.swift in Sources */,
-				5A2137759FF19FE3E9005A8C /* AuthView.swift in Sources */,
+				EFCA156677DECA17D75259F4 /* AuthComponents.swift in Sources */,
+				E0C516F83429D61EAD145C5F /* AuthFlowView.swift in Sources */,
+				7EA2571D47A026915466A0F4 /* AuthManager.swift in Sources */,
 				0B449D35B60880A92F6C37C2 /* Colors.swift in Sources */,
 				2B4BE5AD3AE7988A1AB3144C /* Components.swift in Sources */,
 				23306F8791B3C2210F8D766F /* ContentView.swift in Sources */,
 				BA6CDAB431CC4EAA135A5BFE /* DashboardView.swift in Sources */,
+				152A5874B25EC9DABF49E804 /* ForgotPasswordView.swift in Sources */,
 				D38A0AC2548DD6F46D960C81 /* GoalsView.swift in Sources */,
 				02ABE4174F789BE3D80D8BD0 /* MainTabView.swift in Sources */,
 				DA5F3B8A0A317018C776F264 /* MockData.swift in Sources */,
 				CDAF3AD9F911B7D9286F7E68 /* Models.swift in Sources */,
+				7104F8850C9A6FBDC9230D74 /* NewPasswordView.swift in Sources */,
 				7F93CBDC9CDBF6AEC155561E /* NutritionView.swift in Sources */,
+				54EFB659AE54ACE6E4DD3AEF /* OTPVerificationView.swift in Sources */,
+				FF94398879961628B2CEA6AF /* OnboardingView.swift in Sources */,
+				446D99D3654943E733A76359 /* ProfileView.swift in Sources */,
+				C9D482FE35A1CE603AB56966 /* SignInView.swift in Sources */,
+				62D093EB3E2E734366B8802A /* SignUpView.swift in Sources */,
 				571BEAE0F726B79F5370D413 /* SplashView.swift in Sources */,
 				567187556B102AF83672FD0D /* Typography.swift in Sources */,
+				B846DB695C0111DEDC4F10AA /* UserProfileData.swift in Sources */,
 				DEBF0B48CAC1A4AA5C76EE9E /* WorkoutsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -334,7 +468,6 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -348,7 +481,6 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -392,7 +524,6 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -413,7 +544,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -425,9 +555,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ArFit/ArFit.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 8WCVH5DKL9;
+				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = ArFit/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -435,7 +566,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.manidev.arfit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.company.Arfit;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -447,9 +578,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ArFit/ArFit.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 8WCVH5DKL9;
+				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = ArFit/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -457,7 +589,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.manidev.arfit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.company.Arfit;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -486,6 +618,48 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		26B716CDC3572ABBE7D30C25 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.0.0;
+			};
+		};
+		4D9574DD68942984699A3769 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		15CBA7170D30F58835A710E2 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D9574DD68942984699A3769 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		4C13889FE457C1C6E229D8B0 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 26B716CDC3572ABBE7D30C25 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		52C2C66E5E3E4367BB7A82F6 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D9574DD68942984699A3769 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+		6B81A7D0554A1E1C58C27DAD /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 26B716CDC3572ABBE7D30C25 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C15D34991E0FB455311E4DF5 /* Project object */;
 }

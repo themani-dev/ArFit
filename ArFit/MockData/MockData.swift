@@ -22,10 +22,55 @@ enum MockData {
     // MARK: - Workouts
 
     static let workouts: [WorkoutSession] = [
-        WorkoutSession(name: "Upper Body Strength", type: .strength, duration: 45, calories: 320, exerciseCount: 8,  daysAgo: 0),
-        WorkoutSession(name: "Morning Run",         type: .cardio,   duration: 30, calories: 280, exerciseCount: 1,  daysAgo: 1),
-        WorkoutSession(name: "Leg Day",             type: .strength, duration: 60, calories: 420, exerciseCount: 10, daysAgo: 2),
-        WorkoutSession(name: "HIIT Training",       type: .hiit,     duration: 25, calories: 315, exerciseCount: 6,  daysAgo: 3),
+        WorkoutSession(
+            name: "Upper Body Strength", type: .strength, duration: 45, calories: 320,
+            exercises: [
+                ExerciseEntry(name: "Bench Press",      sets: 4, reps: 8,  weight: "80 kg"),
+                ExerciseEntry(name: "Pull-Ups",         sets: 3, reps: 10, weight: "Bodyweight"),
+                ExerciseEntry(name: "Shoulder Press",   sets: 3, reps: 10, weight: "22 kg"),
+                ExerciseEntry(name: "Lat Pulldown",     sets: 3, reps: 12, weight: "60 kg"),
+                ExerciseEntry(name: "Dumbbell Rows",    sets: 3, reps: 12, weight: "24 kg"),
+                ExerciseEntry(name: "Cable Flyes",      sets: 3, reps: 15, weight: "12 kg"),
+                ExerciseEntry(name: "Tricep Pushdown",  sets: 3, reps: 15, weight: "18 kg"),
+                ExerciseEntry(name: "Bicep Curls",      sets: 3, reps: 12, weight: "14 kg"),
+            ],
+            daysAgo: 0
+        ),
+        WorkoutSession(
+            name: "Morning Run", type: .cardio, duration: 30, calories: 280,
+            exercises: [
+                ExerciseEntry(name: "5K Run", sets: 1, reps: 1, weight: "30 min"),
+            ],
+            daysAgo: 1
+        ),
+        WorkoutSession(
+            name: "Leg Day", type: .strength, duration: 60, calories: 420,
+            exercises: [
+                ExerciseEntry(name: "Back Squat",       sets: 5, reps: 5,  weight: "100 kg"),
+                ExerciseEntry(name: "Romanian DL",      sets: 4, reps: 8,  weight: "80 kg"),
+                ExerciseEntry(name: "Leg Press",        sets: 3, reps: 12, weight: "140 kg"),
+                ExerciseEntry(name: "Walking Lunges",   sets: 3, reps: 12, weight: "20 kg"),
+                ExerciseEntry(name: "Leg Curl",         sets: 3, reps: 15, weight: "40 kg"),
+                ExerciseEntry(name: "Calf Raises",      sets: 4, reps: 20, weight: "60 kg"),
+                ExerciseEntry(name: "Leg Extension",    sets: 3, reps: 15, weight: "45 kg"),
+                ExerciseEntry(name: "Hip Thrust",       sets: 3, reps: 12, weight: "80 kg"),
+                ExerciseEntry(name: "Box Jump",         sets: 3, reps: 10, weight: "Bodyweight"),
+                ExerciseEntry(name: "Wall Sit",         sets: 3, reps: 1,  weight: "60 sec"),
+            ],
+            daysAgo: 2
+        ),
+        WorkoutSession(
+            name: "HIIT Training", type: .hiit, duration: 25, calories: 315,
+            exercises: [
+                ExerciseEntry(name: "Burpees",           sets: 4, reps: 15, weight: "Bodyweight"),
+                ExerciseEntry(name: "Jump Squats",       sets: 4, reps: 20, weight: "Bodyweight"),
+                ExerciseEntry(name: "Mountain Climbers", sets: 4, reps: 30, weight: "Bodyweight"),
+                ExerciseEntry(name: "High Knees",        sets: 4, reps: 40, weight: "Bodyweight"),
+                ExerciseEntry(name: "Box Jumps",         sets: 3, reps: 12, weight: "Bodyweight"),
+                ExerciseEntry(name: "Plank Jacks",       sets: 3, reps: 20, weight: "Bodyweight"),
+            ],
+            daysAgo: 3
+        ),
     ]
 
     // MARK: - Nutrition

@@ -1,4 +1,20 @@
 import SwiftUI
+import UIKit
+
+// MARK: - Dismiss keyboard on tap anywhere
+
+extension View {
+    func hideKeyboardOnTap() -> some View {
+        self.simultaneousGesture(
+            TapGesture().onEnded {
+                UIApplication.shared.sendAction(
+                    #selector(UIResponder.resignFirstResponder),
+                    to: nil, from: nil, for: nil
+                )
+            }
+        )
+    }
+}
 
 // MARK: - Card style (3D dark gradient + border + shadow)
 
@@ -84,6 +100,7 @@ struct ArProgressBar: View {
     let progress: Double
     let accent: Color
     var height: CGFloat = 6
+    @State private var animated: Double = 0
 
     var body: some View {
         GeometryReader { geo in
@@ -99,10 +116,20 @@ struct ArProgressBar: View {
                             endPoint: .trailing
                         )
                     )
-                    .frame(width: geo.size.width * CGFloat(min(progress, 1.0)), height: height)
+                    .frame(width: geo.size.width * CGFloat(min(animated, 1.0)), height: height)
             }
         }
         .frame(height: height)
+        .onAppear {
+            withAnimation(.spring(response: 0.9, dampingFraction: 0.75).delay(0.15)) {
+                animated = progress
+            }
+        }
+        .onChange(of: progress) { _, newValue in
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) {
+                animated = newValue
+            }
+        }
     }
 }
 
@@ -236,15 +263,72 @@ struct ActivityRing: View {
     let progress: Double
     let color: Color
     let lineWidth: CGFloat
+    @State private var animated: Double = 0
 
     var body: some View {
         ZStack {
             Circle()
                 .stroke(color.opacity(0.2), lineWidth: lineWidth)
             Circle()
-                .trim(from: 0, to: CGFloat(min(progress, 1.0)))
+                .trim(from: 0, to: CGFloat(min(animated, 1.0)))
                 .stroke(color, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
+                .animation(.spring(response: 0.9, dampingFraction: 0.75).delay(0.2), value: animated)
         }
+        .onAppear {
+            animated = progress
+        }
+        .onChange(of: progress) { _, newValue in
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) {
+                animated = newValue
+            }
+        }
+    }
+}
+
+// MARK: - Empty state
+
+struct EmptyStateView: View {
+    let icon: String
+    let title: String
+    let message: String
+    var accent: Color = .arPrimary
+    var action: (() -> Void)? = nil
+    var actionLabel: String = "Add"
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: icon)
+                .font(.system(size: 40, weight: .light))
+                .foregroundColor(accent.opacity(0.6))
+                .padding(.bottom, 4)
+            Text(title)
+                .font(.arSubhead())
+                .foregroundColor(.arText)
+            Text(message)
+                .font(.arCaption())
+                .foregroundColor(.arTextSub)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            if let action {
+                Button(action: action) {
+                    Label(actionLabel, systemImage: "plus")
+                        .font(.arBodyMed())
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 10)
+                        .background(accent)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 4)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 40)
+        .padding(.horizontal, 24)
+        .background(Color.white.opacity(0.03))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.white.opacity(0.06), lineWidth: 1))
     }
 }
